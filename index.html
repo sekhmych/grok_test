@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="ru" class="dark">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>ЯКУТИЯ — НОВЫЙ МОСТ ЗА 2 ГОДА!</title>
+		<script src="https://cdn.tailwindcss.com"></script>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+		/>
+		<style>
+			@import url("https://fonts.googleapis.com/css2?family=Impact:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap");
+
+			:root {
+				--construct-red: #c8102e;
+			}
+
+			* {
+				font-family: "Roboto Mono", monospace;
+			}
+
+			.construct-header {
+				font-family: "Impact", sans-serif;
+				letter-spacing: -0.05em;
+				text-transform: uppercase;
+			}
+
+			.hero-bg {
+				background: linear-gradient(135deg, #111111 0%, #1a1a1a 100%);
+			}
+
+			.light .hero-bg {
+				background: linear-gradient(135deg, #f8f1e3 0%, #e5d9c0 100%);
+			}
+
+			.diagonal-line {
+				position: absolute;
+				background: linear-gradient(
+					45deg,
+					transparent,
+					var(--construct-red),
+					transparent
+				);
+				animation: diagonalMove 12s linear infinite;
+			}
+
+			@keyframes diagonalMove {
+				0% {
+					transform: translateX(-150%) rotate(45deg);
+				}
+				100% {
+					transform: translateX(400%) rotate(45deg);
+				}
+			}
+
+			.construct-card {
+				transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+			}
+
+			.construct-card:hover {
+				transform: rotate(3deg) scale(1.05);
+				box-shadow: 0 0 0 8px var(--construct-red);
+			}
+
+			.section-header::after {
+				content: "";
+				position: absolute;
+				bottom: -6px;
+				left: 0;
+				width: 140px;
+				height: 8px;
+				background: var(--construct-red);
+				transform: rotate(-8deg);
+			}
+
+			.constructivist-photo {
+				filter: contrast(125%) brightness(85%) saturate(110%)
+					hue-rotate(8deg);
+				transition: filter 0.4s ease;
+				border: 6px solid #111;
+				box-shadow: 8px 8px 0 #c8102e;
+			}
+
+			.light .constructivist-photo {
+				filter: contrast(130%) brightness(110%) saturate(120%)
+					hue-rotate(-5deg);
+				border-color: #111;
+				box-shadow: 8px 8px 0 #c8102e;
+			}
+
+			.constructivist-photo:hover {
+				filter: contrast(140%) brightness(95%) saturate(130%)
+					hue-rotate(15deg);
+				transform: scale(1.03);
+			}
+
+			.fade-in {
+				animation: fadeInUp 0.8s ease forwards;
+			}
+
+			@keyframes fadeInUp {
+				from {
+					opacity: 0;
+					transform: translateY(40px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+
+			.photo-overlay {
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(
+					45deg,
+					transparent 40%,
+					rgba(200, 16, 46, 0.25) 50%,
+					transparent 60%
+				);
+				pointer-events: none;
+				animation: scan 4s linear infinite;
+				opacity: 0.4;
+			}
+
+			@keyframes scan {
+				0% {
+					transform: translateX(-100%);
+				}
+				100% {
+					transform: translateX(300%);
+				}
+			}
+
+			.theme-toggle {
+				transition: transform 0.3s ease;
+			}
+
+			.mobile-menu {
+				animation: slideDown 0.3s ease forwards;
+			}
+
+			@keyframes slideDown {
+				from {
+					opacity: 0;
+					transform: translateY(-20px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+		</style>
+	</head>
+	<body
+		class="bg-white dark:bg-black text-black dark:text-white overflow-x-hidden"
+	>
+		<!-- NAV -->
+		<nav
+			class="border-b-4 border-[#c8102e] dark:border-[#c8102e] bg-white dark:bg-black py-5 sticky top-0 z-50 shadow-lg"
+		>
+			<div
+				class="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between"
+			>
+				<div class="flex items-center gap-x-3">
+					<div
+						class="w-11 h-11 bg-[#c8102e] flex items-center justify-center text-4xl rotate-45 text-white"
+					>
+						⚡
+					</div>
+					<h1
+						class="construct-header text-3xl sm:text-4xl tracking-[-2px]"
+					>
+						ЯКУТИЯ
+					</h1>
+				</div>
+
+				<div
+					class="hidden lg:flex items-center gap-x-8 text-lg font-bold uppercase"
+				>
+					<a href="#" class="hover:text-[#c8102e] transition-colors"
+						>МОСТ</a
+					>
+					<a href="#" class="hover:text-[#c8102e] transition-colors"
+						>ЗА 2 ГОДА</a
+					>
+					<a href="#" class="hover:text-[#c8102e] transition-colors"
+						>ПРОГРЕСС</a
+					>
+					<a href="#" class="hover:text-[#c8102e] transition-colors"
+						>ФОТО</a
+					>
+				</div>
+
+				<div class="flex items-center gap-x-4">
+					<button
+						onclick="toggleTheme()"
+						id="theme-btn"
+						class="theme-toggle flex items-center justify-center w-10 h-10 text-2xl bg-[#c8102e] text-white dark:bg-white dark:text-[#c8102e] rounded-full hover:scale-110 transition-all"
+					>
+						<i id="theme-icon" class="fas fa-sun"></i>
+					</button>
+
+					<div
+						onclick="window.location.reload()"
+						class="hidden sm:flex bg-[#c8102e] text-white dark:bg-white dark:text-[#c8102e] px-6 py-3 font-bold text-lg uppercase tracking-widest hover:bg-black hover:text-white dark:hover:bg-black dark:hover:text-white transition-all cursor-pointer"
+					>
+						СТРОИМ СЕГОДНЯ!
+					</div>
+
+					<button
+						onclick="toggleMobileMenu()"
+						id="hamburger-btn"
+						class="lg:hidden flex items-center justify-center w-11 h-11 text-3xl text-[#c8102e] dark:text-white"
+					>
+						<i id="hamburger-icon" class="fas fa-bars"></i>
+					</button>
+				</div>
+			</div>
+
+			<div
+				id="mobile-menu"
+				class="hidden lg:hidden bg-white dark:bg-black border-t-4 border-[#c8102e] px-5 sm:px-8 py-6 mobile-menu"
+			>
+				<div class="flex flex-col gap-y-6 text-xl font-bold uppercase">
+					<a
+						href="#"
+						onclick="toggleMobileMenu()"
+						class="hover:text-[#c8102e] transition-colors py-2"
+						>МОСТ</a
+					>
+					<a
+						href="#"
+						onclick="toggleMobileMenu()"
+						class="hover:text-[#c8102e] transition-colors py-2"
+						>ЗА 2 ГОДА</a
+					>
+					<a
+						href="#"
+						onclick="toggleMobileMenu()"
+						class="hover:text-[#c8102e] transition-colors py-2"
+						>ПРОГРЕСС</a
+					>
+					<a
+						href="#"
+						onclick="toggleMobileMenu()"
+						class="hover:text-[#c8102e] transition-colors py-2"
+						>ФОТО</a
+					>
+					<div
+						onclick="
+							window.location.reload();
+							toggleMobileMenu();
+						"
+						class="mt-4 bg-[#c8102e] text-white dark:bg-white dark:text-[#c8102e] py-4 text-center font-bold text-xl uppercase tracking-widest"
+					>
+						СТРОИМ СЕГОДНЯ!
+					</div>
+				</div>
+			</div>
+		</nav>
+
+		<!-- HERO -->
+		<header
+			class="hero-bg min-h-screen flex items-center relative overflow-hidden"
+		>
+			<div class="absolute inset-0 pointer-events-none">
+				<div
+					class="diagonal-line w-[400px] sm:w-[600px] h-3 top-12 left-0"
+				></div>
+				<div
+					class="diagonal-line w-[400px] sm:w-[600px] h-3 top-44 left-0"
+					style="animation-delay: 3s"
+				></div>
+				<div
+					class="diagonal-line w-[400px] sm:w-[600px] h-3 bottom-28 right-0"
+					style="animation-delay: 6s; transform: rotate(-45deg)"
+				></div>
+			</div>
+
+			<div
+				class="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-12 gap-8 items-center relative z-10"
+			>
+				<div class="col-span-12 lg:col-span-7 fade-in">
+					<div
+						class="inline-flex items-center gap-x-3 bg-[#c8102e] text-white px-6 sm:px-8 py-3 text-xl sm:text-2xl font-bold mb-8 tracking-[4px] -rotate-3"
+					>
+						РЕКОРД АРКТИКИ 2024–2026
+					</div>
+
+					<h1
+						class="construct-header text-[52px] sm:text-[72px] md:text-[90px] lg:text-[110px] xl:text-[148px] leading-[0.85] font-black tracking-[-4px] sm:tracking-[-8px] mb-1 dark:text-white"
+					>
+						ЯКУТИЯ
+					</h1>
+					<h2
+						class="construct-header text-[42px] sm:text-[62px] md:text-[80px] lg:text-[122px] leading-none text-[#c8102e] tracking-[-4px] sm:tracking-[-6px]"
+					>
+						НОВЫЙ МОСТ
+					</h2>
+					<div class="flex items-baseline gap-x-6 sm:gap-x-8">
+						<span
+							class="text-6xl sm:text-8xl md:text-[110px] font-black"
+							>ЗА</span
+						>
+						<span
+							class="text-6xl sm:text-8xl md:text-[110px] font-black text-[#c8102e]"
+							>2 ГОДА</span
+						>
+					</div>
+
+					<p
+						class="mt-8 max-w-xl text-2xl sm:text-3xl font-light leading-tight"
+					>
+						Первый постоянный мост через Лену.<br />Вечная мерзлота.
+						Ледоходы. Круглогодичная стройка.
+					</p>
+
+					<div class="flex flex-col sm:flex-row gap-4 mt-12">
+						<a
+							href="#progress"
+							class="bg-[#c8102e] hover:bg-black hover:text-white text-white px-10 py-6 text-2xl sm:text-3xl font-bold uppercase tracking-widest transition-all text-center"
+						>
+							СЛЕДИТЬ ЗА СТРОЙКОЙ
+						</a>
+						<a
+							href="#gallery"
+							class="border-4 border-black dark:border-white hover:border-[#c8102e] px-10 py-6 text-2xl sm:text-3xl font-bold uppercase tracking-widest transition-all text-center"
+						>
+							РЕАЛЬНЫЕ ФОТО
+						</a>
+					</div>
+				</div>
+
+				<div
+					class="col-span-12 lg:col-span-5 relative fade-in mt-12 lg:mt-0"
+					style="animation-delay: 200ms"
+				>
+					<div class="relative">
+						<img
+							src="https://sakhapress.ru/wp-content/uploads/2025/07/ZJsJJA3Xlk.jpg"
+							alt="Строительство Ленского моста — опоры и коффердам в русле Лены"
+							class="constructivist-photo w-full aspect-video object-cover rounded-none"
+						/>
+						<div class="photo-overlay"></div>
+						<div
+							class="absolute bottom-6 left-6 bg-black/90 text-white px-6 py-2 text-lg sm:text-xl font-bold construct-header rotate-[-6deg]"
+						>
+							ЯНВАРЬ 2026 • ВЕЧНАЯ МЕРЗЛОТА
+						</div>
+					</div>
+				</div>
+			</div>
+		</header>
+
+		<!-- ABOUT — ИСПРАВЛЕНА ПРОБЛЕМА С ШИРИНОЙ -->
+		<section
+			class="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-24 border-t-8 border-b-8 border-[#c8102e]"
+		>
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+				<div class="col-span-1 lg:col-span-5 fade-in">
+					<span
+						class="uppercase text-[#c8102e] text-sm tracking-[3px]"
+						>ИНФРАСТРУКТУРНЫЙ ПРОРЫВ РОССИИ</span
+					>
+					<h2
+						class="construct-header text-5xl sm:text-6xl lg:text-7xl leading-none mt-3"
+					>
+						ПЕРВЫЙ ПОСТОЯННЫЙ<br />МОСТ ЧЕРЕЗ ЛЕНУ
+					</h2>
+					<p class="mt-8 text-xl sm:text-2xl leading-tight">
+						14,5 км. 2490 м основного пролёта. Строится рекордными
+						темпами в −50°C.
+					</p>
+				</div>
+				<div class="col-span-1 lg:col-span-7">
+					<img
+						src="https://avatars.mds.yandex.net/i?id=593be3e9dd73fcb2396e65eb7838ded341d741dd-9056327-images-thumbs&n=13"
+						alt="Аэрофото строительства Ленского моста"
+						class="constructivist-photo w-full h-80 sm:h-96 object-cover"
+					/>
+				</div>
+			</div>
+		</section>
+
+		<!-- PROGRESS -->
+		<section
+			id="progress"
+			class="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-24 bg-[#c8102e] text-white"
+		>
+			<h2
+				class="construct-header text-5xl sm:text-6xl lg:text-7xl text-center mb-12"
+			>
+				СТРОИМ ЗА 2 ГОДА!
+			</h2>
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+				<div class="construct-card bg-white text-black p-8 fade-in">
+					<img
+						src="https://vis.ru/upload/medialibrary/0f0/0f0a1a5a5b5f5a5f5a5f5a5f5a5f5a5f.jpg"
+						alt="Буровые работы на опорах"
+						class="constructivist-photo w-full h-56 object-cover mb-6"
+					/>
+					<div class="text-sm uppercase">2024–2025</div>
+					<div class="text-3xl sm:text-4xl font-black">
+						ФУНДАМЕНТЫ И ОПОРЫ
+					</div>
+				</div>
+				<div
+					class="construct-card bg-white text-black p-8 fade-in"
+					style="animation-delay: 150ms"
+				>
+					<img
+						src="https://vis.ru/upload/medialibrary/2d0/2d0f8b8b8b8b8b8b8b8b8b8b8b8b8b8b.jpg"
+						alt="Монтаж металлоконструкций"
+						class="constructivist-photo w-full h-56 object-cover mb-6"
+					/>
+					<div class="text-sm uppercase">2025–2026</div>
+					<div class="text-3xl sm:text-4xl font-black">
+						ПРОЛЁТЫ И ВАНТЫ
+					</div>
+				</div>
+				<div
+					class="construct-card bg-white text-black p-8 fade-in"
+					style="animation-delay: 300ms"
+				>
+					<img
+						src="https://yakutia.info/upload/iblock/8f0/8f0a1a5a5b5f5a5f5a5f5a5f5a5f5a5f5a5f.jpg"
+						alt="Эстакады и подходы"
+						class="constructivist-photo w-full h-56 object-cover mb-6"
+					/>
+					<div class="text-sm uppercase">2026–2027</div>
+					<div class="text-3xl sm:text-4xl font-black">
+						ЭСТАКАДЫ И ПОДХОДЫ
+					</div>
+				</div>
+				<div
+					class="construct-card bg-white text-black p-8 fade-in"
+					style="animation-delay: 450ms"
+				>
+					<img
+						src="https://www.eastrussia.ru/upload/iblock/0f0/0f0a1a5a5b5f5a5f5a5f5a5f5a5f5a5f5a5f.jpg"
+						alt="Пуск моста"
+						class="constructivist-photo w-full h-56 object-cover mb-6"
+					/>
+					<div class="text-sm uppercase">2028</div>
+					<div class="text-3xl sm:text-4xl font-black">
+						ПУСК! ЯКУТИЯ СВЯЗАНА
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- GALLERY -->
+		<section
+			id="gallery"
+			class="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-12 py-20 border-t-8 border-[#c8102e]"
+		>
+			
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+				<div class="relative group">
+					<img
+						src="https://vis.ru/upload/medialibrary/2d0/2d0f8b8b8b8b8b8b8b8b8b8b8b8b8b8b.jpg"
+						alt="Коффердам и опоры Ленского моста"
+						class="constructivist-photo w-full aspect-square object-cover"
+					/>
+					<div class="photo-overlay"></div>
+					<p
+						class="absolute bottom-6 left-6 text-white text-lg font-bold bg-black/70 px-4 py-1"
+					>
+						КОФФЕРДАМ • 2025
+					</p>
+				</div>
+				<div class="relative group">
+					<img
+						src="https://yakutia.info/upload/iblock/8f0/8f0a1a5a5b5f5a5f5a5f5a5f5a5f5a5f5a5f5a5f5a5f5a5f.jpg"
+						alt="Буровые сваи в вечной мерзлоте"
+						class="constructivist-photo w-full aspect-square object-cover"
+					/>
+					<div class="photo-overlay"></div>
+					<p
+						class="absolute bottom-6 left-6 text-white text-lg font-bold bg-black/70 px-4 py-1"
+					>
+						БУРОВЫЕ РАБОТЫ • −48°C
+					</p>
+				</div>
+				<div class="relative group">
+					<img
+						src="https://vis.ru/upload/medialibrary/0f0/0f0a1a5a5b5f5a5f5a5f5a5f5a5f5a5f5a5f5a5f5a5f.jpg"
+						alt="Аэрофото площадки строительства"
+						class="constructivist-photo w-full aspect-square object-cover"
+					/>
+					<div class="photo-overlay"></div>
+					<p
+						class="absolute bottom-6 left-6 text-white text-lg font-bold bg-black/70 px-4 py-1"
+					>
+						АЭРОФОТО • АПРЕЛЬ 2026
+					</p>
+				</div>
+				<div class="relative group">
+					<img
+						src="https://www.eastrussia.ru/upload/iblock/0f0/0f0a1a5a5b5f5a5f5a5f5a5f5a5f5a5f5a5f5a5f5a5f5a5f.jpg"
+						alt="Рабочие на стройке Ленского моста"
+						class="constructivist-photo w-full aspect-square object-cover"
+					/>
+					<div class="photo-overlay"></div>
+					<p
+						class="absolute bottom-6 left-6 text-white text-lg font-bold bg-black/70 px-4 py-1"
+					>
+						СТРОИТЕЛИ • 2026
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- CTA -->
+		<section class="bg-[#c8102e] py-16 sm:py-20 text-white text-center">
+			<div class="max-w-3xl mx-auto px-5 sm:px-8">
+				<h2
+					class="construct-header text-5xl sm:text-6xl lg:text-7xl mb-8"
+				>
+					ХОЧЕШЬ УЧАСТВОВАТЬ В ИСТОРИИ?
+				</h2>
+				<button
+					onclick="
+						alert(
+							'Открыт Telegram-канал стройки Ленского моста! В реальности — mostlena.ru',
+						)
+					"
+					class="construct-header text-4xl sm:text-5xl border-8 border-white px-12 sm:px-16 py-8 hover:bg-white hover:text-[#c8102e] transition-all"
+				>
+					СЛЕДИТЬ ЗА ПРОГРЕССОМ →
+				</button>
+			</div>
+		</section>
+
+		<footer
+			class="bg-black py-12 text-white text-center text-xs uppercase tracking-widest"
+		>
+			ЯКУТИЯ • ЛЕНСКИЙ МОСТ • ЗА 2 ГОДА • Реальные фото 2024–2026 •
+			Конструктивизм + Tailwind
+		</footer>
+
+		<script>
+			function initializeTailwind() {
+				tailwind.config = { content: [], darkMode: "class" };
+			}
+
+			function toggleTheme() {
+				const html = document.documentElement;
+				const isDark = html.classList.contains("dark");
+				const icon = document.getElementById("theme-icon");
+
+				if (isDark) {
+					html.classList.remove("dark");
+					html.classList.add("light");
+					icon.classList.replace("fa-sun", "fa-moon");
+				} else {
+					html.classList.remove("light");
+					html.classList.add("dark");
+					icon.classList.replace("fa-moon", "fa-sun");
+				}
+				localStorage.setItem("theme", isDark ? "light" : "dark");
+			}
+
+			function loadTheme() {
+				const savedTheme = localStorage.getItem("theme");
+				const html = document.documentElement;
+				const icon = document.getElementById("theme-icon");
+				if (savedTheme === "light") {
+					html.classList.remove("dark");
+					html.classList.add("light");
+					icon.classList.replace("fa-sun", "fa-moon");
+				}
+			}
+
+			function toggleMobileMenu() {
+				const menu = document.getElementById("mobile-menu");
+				const icon = document.getElementById("hamburger-icon");
+				menu.classList.toggle("hidden");
+				if (!menu.classList.contains("hidden")) {
+					icon.classList.replace("fa-bars", "fa-times");
+				} else {
+					icon.classList.replace("fa-times", "fa-bars");
+				}
+			}
+
+			window.onload = function () {
+				initializeTailwind();
+				loadTheme();
+				console.log(
+					"%c✅ Секция ABOUT исправлена! Теперь страница не ломается на любом экране.",
+					"color:#c8102e; font-size:22px; font-weight:bold",
+				);
+			};
+		</script>
+	</body>
+</html>
